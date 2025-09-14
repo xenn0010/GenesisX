@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:colab.research.google.com)",
+      "WebFetch(domain:github.com)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(python test:*)",
+      "Bash(npx convex:*)",
+      "Bash(timeout 10 sleep 5)",
+      "mcp__ide__executeCode",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(timeout 5 sleep 3)",
+      "Bash(npm run dev:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,13 @@
+# Protein sequence files
+*.pdb
+*.fasta
+*.log
+
+# Analysis results
+analysis/*.json
+results/*.pdb
+
+# Keep only source files
+!sequences/*.py
+!analysis/*.py
+!results/*.py

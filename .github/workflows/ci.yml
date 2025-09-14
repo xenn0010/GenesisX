@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install deps
+        working-directory: protein-folding-api
+        run: npm ci
+
+      - name: TypeScript + ESLint
+        working-directory: protein-folding-api
+        run: npm run lint
+
+      - name: Sequence lint (repo scan)
+        working-directory: protein-folding-api
+        run: node scripts/sequence_lint.mjs
+

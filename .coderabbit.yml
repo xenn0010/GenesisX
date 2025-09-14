@@ -1,0 +1,59 @@
+version: 1
+
+# Focus CodeRabbit reviews on the backend Convex logic and sequence handling.
+review:
+  path_filters:
+    include:
+      - "protein-folding-api/convex/**"
+      - "protein-folding-api/src/**"
+      - "protein-folding-api/sequences/**"
+      - "protein-folding-api/**/package.json"
+      - "protein-folding-api/scripts/**"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/*.ipynb"
+      - "**/.env*"
+
+  priorities:
+    - title: "Convex usage correctness"
+      details:
+        - "No writes in queries; mutations only for side effects (insert/patch/delete)."
+        - "Use withIndex/withSearchIndex on the correct table indices."
+        - "Avoid reassigning query builders across incompatible types."
+        - "Respect schema table names; types should come from generated dataModel."
+    - title: "Job queue safety"
+      details:
+        - "Atomic job claiming (assignment + status update) must be in a mutation."
+        - "No race conditions when multiple workers poll."
+    - title: "Protein sequence validation"
+      details:
+        - "Accept only standard amino acids: A C D E F G H I K L M N P Q R S T V W Y."
+        - "Length bounds: min 10, max 2000 (configurable)."
+        - "Uppercase, strip FASTA headers and whitespace."
+        - "Warn on ambiguous residues (B/Z/X) and disallow non‑AA characters, '*', '-', digits."
+        - "Ensure validation runs server-side before enqueueing jobs."
+    - title: "Artifacts & results"
+      details:
+        - "Upload PDB text and plots as strings; avoid oversized payloads when possible."
+        - "Persist pLDDT (per-residue) and PAE matrix when available."
+
+  checklist:
+    - "Are all Convex writes performed in mutations?"
+    - "Does job claiming both assign a worker and set status to 'processing'?"
+    - "Do functions conform to the declared schema (tables, indices, field names)?"
+    - "Is the sequence sanitized (FASTA handling, uppercase) and validated (AA set, length)?"
+    - "Are artifacts/results saved via the provided endpoints with correct types?"
+
+  nits:
+    - "Prefer explicit types from generated Convex types when narrowing."
+    - "Avoid reusing variable name 'query' for both initializer and narrowed query."
+
+messages:
+  pr_intro: |
+    Thanks for the PR! I will focus this review on Convex usage correctness, the protein sequence validation pipeline, and job queue safety. I’ll call out any writes in queries, schema mismatches, or missing validation checks.
+  success_summary: |
+    LGTM. Convex mutations and query patterns look correct, and sequence validation covers standard AAs, length, and FASTA normalization.
+  failure_summary: |
+    I found issues in Convex function usage and/or protein sequence validation. See comments for specific fixes (e.g., writes in queries, missing AA validation, or schema/index mismatches).

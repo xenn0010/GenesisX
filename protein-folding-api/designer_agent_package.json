@@ -1,0 +1,19 @@
+{
+  "name": "designer-agent",
+  "version": "1.0.0",
+  "description": "Designer Agent for generating and submitting protein sequences",
+  "main": "designer_agent.js",
+  "type": "module",
+  "scripts": {
+    "start": "node designer_agent.js",
+    "helix": "GOAL=helix N=5 node designer_agent.js",
+    "balanced": "GOAL=balanced N=10 node designer_agent.js",
+    "demo": "GOAL=demo N=3 node designer_agent.js"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
